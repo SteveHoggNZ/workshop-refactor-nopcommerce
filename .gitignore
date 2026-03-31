@@ -182,6 +182,13 @@ src/Presentation/Nop.Web/App_Data/TempUploads/*
 src/Presentation/Nop.Web/App_Data/DataProtectionKeys/*
 !src/Presentation/Nop.Web/App_Data/DataProtectionKeys/Index.htm
 src/Presentation/Nop.Web/node_modules/*
+
+# Workshop: Playwright + Node
+node_modules/
+package-lock.json
+test-results/
+playwright-report/
+blob-report/
 src/Presentation/Nop.Web/Plugins/*
 !src/Presentation/Nop.Web/Plugins/Uploaded
 src/Presentation/Nop.Web/Plugins/Uploaded/*
