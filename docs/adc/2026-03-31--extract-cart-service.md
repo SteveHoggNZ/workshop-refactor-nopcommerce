@@ -53,21 +53,37 @@ If the extraction fails or introduces regressions:
 
 ## Known Risks
 
+See [plan-lsp.md Section 5](2026-03-31--extract-cart-service/plan-lsp.md) for the full 12-risk register with specific harness mappings. The critical ones:
+
 | Risk | Severity | Mitigation |
 |------|----------|-----------|
-| Circular DI (`ShoppingCartService` → `ICartService` → `IShoppingCartService`) | Critical | `CartService` must not depend on `IShoppingCartService` — self-contained for validation |
-| Required product recursion breaks | High | Recursive `AddToCartAsync` calls must stay within `CartService` (call `this`, not the interface) |
-| Plugin overrides silently stop working | Medium | Keep extracted methods `protected virtual` |
-| Entity events not fired | Medium | Verify repository calls are unchanged in the copied methods |
+| Circular DI (`ShoppingCartService` → `ICartService` → `IShoppingCartService`) | Critical | `CartService` must not depend on `IShoppingCartService` — fully self-contained |
+| Missing test DI registration in `BaseNopTest.cs` | Critical | Step 3 explicitly registers in both `NopStartup.cs` and `BaseNopTest.cs` |
+| Bidirectional coupling (`Delete` ↔ `Update`) | High | Both methods must move to `CartService` together — cannot be split across steps |
+| Required product recursion breaks | High | Recursive `AddToCartAsync` must call `this.AddToCartAsync()`, not route through any interface |
+| `ShoppingCartItemIsEqualAsync` shared with `MoveItemToCustomWishlistAsync` | Medium | Duplicate the helper in both classes — it's a pure comparison function |
 
 ## Phase Artefacts
 
 | Phase | File | Status |
 |-------|------|--------|
 | Research | [research.md](2026-03-31--extract-cart-service/research.md) | Complete |
-| Plan | [plan.md](2026-03-31--extract-cart-service/plan.md) | Complete — 6 incremental steps with verification gates |
+| Research (LSP-verified) | [research-lsp.md](2026-03-31--extract-cart-service/research-lsp.md) | Complete — precise caller counts via LSP find-references |
+| Plan | [plan.md](2026-03-31--extract-cart-service/plan.md) | Superseded by plan-lsp.md |
+| Plan (LSP-verified) | [plan-lsp.md](2026-03-31--extract-cart-service/plan-lsp.md) | **Active plan** — 10-method interface, 12 risks, 14 controller call sites |
+| Plan comparison | [plan-comparison.md](2026-03-31--extract-cart-service/plan-comparison.md) | Analysis of differences between the two plans |
 | Handoff | [handoff.md](2026-03-31--extract-cart-service/handoff.md) | Complete — agent context for implementation phase |
 | Implementation | — | Pending — requires Docker + .NET environment |
+
+### Why plan-lsp.md over plan.md
+
+The LSP-verified plan closes three gaps in the original:
+
+1. **Test DI registration** — plan.md doesn't mention `BaseNopTest.cs`. Missing this would cause every unit test to fail with `InvalidOperationException` when `ShoppingCartService` tries to resolve `ICartService`.
+2. **Bidirectional coupling** — `DeleteShoppingCartItemAsync` and `UpdateShoppingCartItemAsync` call each other. plan.md moves both but doesn't flag the coupling. An implementing agent could try to move them in separate steps, breaking the intermediate state.
+3. **Sub-validator external callers** — `GetShoppingCartItemAttributeWarningsAsync` has 8 external callers (admin, factories, plugins). plan.md treats it as internal; plan-lsp.md surfaces it on `ICartService`, giving a cleaner migration path.
+
+The trade-off is a larger interface (10 methods vs 6), but all 10 are within the cart operations responsibility boundary.
 
 ## Harness
 

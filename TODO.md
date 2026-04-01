@@ -1,4 +1,7 @@
-* Add LSP
+* Use LSP
+ * "Can you use this LSP VSCode extension?"
+  * Deferred tools are tools that aren't loaded into my context by default — they're registered but kept "on the shelf" to save context window space. I must explicitly load them with tool_search before I can call them.
+  * My system instructions contain an explicit list of all available deferred tools. I see the names but not the full schemas.
 * Add skills
  * /context-dump
  * /gemini-review

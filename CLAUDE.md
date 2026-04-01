@@ -46,14 +46,13 @@ The add-to-cart flow touches these layers:
 
 Work in three separate phases, each in a fresh context window:
 
-1. **Research** — Explore the codebase, produce `research.md`
-2. **Plan** — Read only `research.md`, produce `plan.md`
-3. **Implement** — Read only `plan.md`, implement step by step with test verification after each step
+1. **Research** — Explore the codebase, produce a research artefact
+2. **Plan** — Read only the research artefact, produce an implementation plan
+3. **Implement** — Read only the plan, implement step by step with test verification after each step
 
-Phase artefacts and decision context live in `docs/adc/`. Read the current ADC before starting work:
-- `docs/adc/2026-03-31--extract-cart-service.md` — decision record, rejected alternatives, risks, phase status
-- `docs/adc/2026-03-31--extract-cart-service/research.md` — codebase analysis
-- `docs/adc/2026-03-31--extract-cart-service/plan.md` — 6-step implementation plan
+## Decision Context
+
+Phase artefacts and decision records live in `docs/adc/`. Before starting work on any extraction, read the relevant ADC wrapper document — it captures the decision rationale, rejected alternatives, risks, and points to the active plan. See `docs/01_strategy/README.md` for how the ADC pattern works.
 
 ## Environment
 
