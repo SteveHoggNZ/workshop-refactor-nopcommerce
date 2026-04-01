@@ -50,6 +50,21 @@ Work in three separate phases, each in a fresh context window:
 2. **Plan** — Read only `research.md`, produce `plan.md`
 3. **Implement** — Read only `plan.md`, implement step by step with test verification after each step
 
+Phase artefacts and decision context live in `docs/adc/`. Read the current ADC before starting work:
+- `docs/adc/2026-03-31--extract-cart-service.md` — decision record, rejected alternatives, risks, phase status
+- `docs/adc/2026-03-31--extract-cart-service/research.md` — codebase analysis
+- `docs/adc/2026-03-31--extract-cart-service/plan.md` — 6-step implementation plan
+
+## Environment
+
+```bash
+docker compose up -d          # SQL Server 2022 + nopCommerce on port 80
+npm install                   # Playwright dependencies
+npx playwright install --with-deps chromium
+```
+
+The store must be running at http://localhost:80 before Playwright tests will pass. First startup takes ~2 minutes while SQL Server initialises. E2E tests target `/digital-downloads` (simple products, no required attributes).
+
 ## Verification Commands
 
 After every change:
