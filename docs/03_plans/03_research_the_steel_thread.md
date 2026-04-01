@@ -11,7 +11,7 @@ You can't dump a 200k-line codebase into a context window and say "refactor this
 
 The research phase is the agent's onboarding. Just as you wouldn't drop a new hire into a 200k-line repo and say "fix this," you give the agent context progressively.
 
-**The rule:** The agent reads the codebase. The output is `research.md`. That document — not the codebase — is what the next phase reads.
+**The rule:** The agent reads the codebase. The output is `research.md`, stored in the ADC directory (`docs/adc/<date>--<name>/research.md`). That document — not the codebase — is what the next phase reads.
 
 ---
 
@@ -38,7 +38,7 @@ For each layer, identify:
 - The key methods/functions and their line numbers
 - How this layer connects to the next
 
-Produce a file called research.md with these sections:
+Produce a file called docs/adc/2026-03-31--extract-cart-service/research.md with these sections:
 
 ## 1. Entry Point (UI)
 - Which Razor views handle the product page and cart?
@@ -147,7 +147,7 @@ Before committing, verify `research.md` covers:
 ## Commit
 
 ```bash
-git add research.md
+git add docs/adc/2026-03-31--extract-cart-service/research.md
 git commit -m "Research phase: add-to-cart steel thread analysis"
 git push origin workshop/research
 ```

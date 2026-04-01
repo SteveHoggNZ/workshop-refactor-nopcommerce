@@ -11,7 +11,7 @@ The research agent consumed significant context reading the codebase. If we cont
 
 Instead, we open a **fresh context window**. The planning agent reads only `research.md` — a dense, compressed summary. It has maximum reasoning capacity applied to minimum input. This is the sweet spot.
 
-**The rule:** The planning agent never reads the codebase. It reads `research.md` and produces `plan.md`.
+**The rule:** The planning agent never reads the codebase. It reads the ADC's `research.md` and produces `plan.md` in the same ADC directory.
 
 ---
 
@@ -21,7 +21,7 @@ Instead, we open a **fresh context window**. The planning agent reads only `rese
 git checkout workshop/plan
 
 # Bring research.md forward from the research branch
-git checkout workshop/research -- research.md
+git checkout workshop/research -- docs/adc/2026-03-31--extract-cart-service/research.md
 ```
 
 Open a **fresh agent session** (new context window).
@@ -31,8 +31,8 @@ Open a **fresh agent session** (new context window).
 ## The Agent Prompt
 
 ```
-Read research.md. This document describes the add-to-cart flow in a nopCommerce
-codebase. Your job is to plan a refactoring.
+Read docs/adc/2026-03-31--extract-cart-service/research.md. This document describes
+the add-to-cart flow in a nopCommerce codebase. Your job is to plan a refactoring.
 
 Goal: Extract a clean, focused CartService from the god-class ShoppingCartService.
 The new service should handle only the core add-to-cart logic. Everything else
@@ -46,7 +46,7 @@ Constraints:
 - New services must implement an interface and be registered in DI
 - Use async/await throughout
 
-Produce a file called plan.md with:
+Produce a file called docs/adc/2026-03-31--extract-cart-service/plan.md with:
 
 ## 1. Refactoring Steps
 An ordered list of steps. Each step should be:
@@ -162,7 +162,7 @@ If the plan needs revision, give the agent feedback and let it iterate. This is 
 ## Commit
 
 ```bash
-git add plan.md research.md
+git add docs/adc/2026-03-31--extract-cart-service/plan.md docs/adc/2026-03-31--extract-cart-service/research.md
 git commit -m "Plan phase: refactoring steps for add-to-cart extraction"
 git push origin workshop/plan
 ```

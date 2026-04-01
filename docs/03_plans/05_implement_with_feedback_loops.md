@@ -19,7 +19,7 @@ This is the demo's climax. Everything before this was setup. The audience should
 git checkout workshop/refactor
 
 # Bring plan.md forward from the plan branch
-git checkout workshop/plan -- plan.md
+git checkout workshop/plan -- docs/adc/2026-03-31--extract-cart-service/plan.md
 
 # Bring the harness forward from the harness branch
 git checkout workshop/harness -- tests/
@@ -41,8 +41,9 @@ Open a **fresh agent session** (new context window).
 ## The Agent Prompt
 
 ```
-Read plan.md. This contains an ordered list of refactoring steps for extracting
-a CartService from the ShoppingCartService god class in nopCommerce.
+Read docs/adc/2026-03-31--extract-cart-service/plan.md. This contains an ordered
+list of refactoring steps for extracting a CartService from the ShoppingCartService
+god class in nopCommerce.
 
 Implement the plan step by step. Follow these rules:
 

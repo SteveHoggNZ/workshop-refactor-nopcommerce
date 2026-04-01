@@ -28,6 +28,8 @@ main  (upstream nopCommerce — untouched)
 
 Each branch represents a phase of the RPI methodology. The facilitator can start from any branch to demonstrate a specific phase, or run through all phases sequentially.
 
+Phase artefacts produced during each branch live in `docs/adc/` — see [Strategy: Agent Decision Context](../01_strategy/README.md#agent-decision-context-adc--where-artefacts-live) for why. The current extraction lives at `docs/adc/2026-03-31--extract-cart-service/`.
+
 ---
 
 ## Branch 0 — `workshop-base` (The Golden Path)
@@ -92,7 +94,7 @@ Tests that lock down the service layer before refactoring:
 **Agent task:**
 > "Research the add-to-cart flow in this nopCommerce codebase. Start from the UI and trace through to the database. Produce a `research.md` file documenting: which files are involved, how they connect, what patterns are used, and where the complexity lives."
 
-**Expected output — `research.md`:**
+**Expected output — `docs/adc/<date>--<name>/research.md`:**
 - Controllers involved (`ShoppingCartController`)
 - Services involved (`ShoppingCartService`, `PriceCalculationService`, `ProductAttributeService`)
 - Data access layer (`IRepository<ShoppingCartItem>`)
@@ -111,7 +113,7 @@ Tests that lock down the service layer before refactoring:
 **Agent task:**
 > "Read research.md. Plan a refactoring of the add-to-cart flow that: (1) extracts a clean `CartService` from the god-class `ShoppingCartService`, (2) introduces clear interfaces, (3) keeps all existing Playwright E2E tests green. Produce a `plan.md` with specific files to modify, the order of changes, and risk areas."
 
-**Expected output — `plan.md`:**
+**Expected output — `docs/adc/<date>--<name>/plan.md`:**
 - Ordered list of refactoring steps
 - Files to create, modify, and delete
 - Interface definitions for extracted services

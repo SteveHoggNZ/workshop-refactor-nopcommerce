@@ -61,6 +61,35 @@ This is the onboarding analogy: *"You wouldn't drop a new hire into a 200k-line 
 
 ---
 
+## Agent Decision Context (ADC) — Where Artefacts Live
+
+RPI produces artefacts — but where do they go? Loose `research.md` and `plan.md` files in the repo root become noise quickly, especially when a project has multiple extraction efforts running over weeks.
+
+We adopt the **Agent Decision Context** pattern from the [Agentic Context Framework](https://github.com/ichbinsoftware/agentic-context-framework) and extend it for RPI. ACF's core idea: decisions about a codebase deserve the same rigour as the code itself — captured in versioned records with rationale, rejected alternatives, and rollback strategies.
+
+Our extension: each ADC gets a **companion directory** containing its RPI phase artefacts:
+
+```
+docs/adc/
+├── 2026-03-31--extract-cart-service.md        ← Decision record (the "why")
+└── 2026-03-31--extract-cart-service/          ← Phase artefacts (the "what")
+    ├── research.md                             ← Phase 1 output
+    ├── plan.md                                 ← Phase 2 output
+    └── handoff.md                              ← Agent context for Phase 3
+```
+
+The **decision record** captures: what we're doing, why, what we rejected, how to roll back, and which phase we're in. An agent picking up the work reads this first — it tells them where the project stands and what artefacts already exist.
+
+The **phase artefacts** are the RPI handoff documents. They live alongside the decision because they're outputs of that specific decision process, not general project documentation.
+
+This matters for three reasons:
+
+1. **Multiple extractions don't collide** — each gets its own ADC and directory
+2. **Decision trail persists** — future agents can see what was tried and rejected
+3. **Clean repo root** — working documents don't pollute the top level
+
+---
+
 ## The Harness-First Approach
 
 Before any refactoring begins, we build the harness:

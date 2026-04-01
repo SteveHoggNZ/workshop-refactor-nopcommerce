@@ -147,7 +147,7 @@ Open a **new** agent session (fresh context window). Give the agent this prompt:
 
 ### 3.2 Review the output
 
-The agent should produce `research.md` containing:
+The agent should produce `docs/adc/2026-03-31--extract-cart-service/research.md` containing:
 - [ ] Controllers involved (with file paths)
 - [ ] Services involved (with file paths and line numbers)
 - [ ] Data access layer details
@@ -155,10 +155,10 @@ The agent should produce `research.md` containing:
 - [ ] Key observations about patterns, coupling, complexity
 - [ ] Entry points for the steel thread
 
-**Verify:** `research.md` exists and covers all layers of the add-to-cart flow.
+**Verify:** `research.md` exists in the ADC directory and covers all layers of the add-to-cart flow.
 
 ```bash
-git add research.md
+git add docs/adc/2026-03-31--extract-cart-service/research.md
 git commit -m "Research phase: add-to-cart steel thread analysis"
 ```
 
@@ -171,12 +171,12 @@ git commit -m "Research phase: add-to-cart steel thread analysis"
 ```bash
 git checkout workshop/plan
 # Bring research.md forward
-git checkout workshop/research -- research.md
+git checkout workshop/research -- docs/adc/2026-03-31--extract-cart-service/research.md
 ```
 
 ### 4.1 Launch agent in fresh context
 
-Open a **new** agent session (fresh context window). The agent reads only `research.md` — not the full codebase.
+Open a **new** agent session (fresh context window). The agent reads only the ADC's `research.md` — not the full codebase.
 
 > See [04_plan_the_refactoring.md](04_plan_the_refactoring.md) for the full agent prompt.
 
@@ -189,10 +189,10 @@ This is the highest-leverage review point. Review `plan.md` for:
 - [ ] DI registration changes accounted for
 - [ ] All harness tests expected to stay green
 
-**Verify:** `plan.md` exists with ordered steps, file lists, and risk areas.
+**Verify:** `plan.md` exists in the ADC directory with ordered steps, file lists, and risk areas.
 
 ```bash
-git add plan.md
+git add docs/adc/2026-03-31--extract-cart-service/plan.md
 git commit -m "Plan phase: refactoring steps for add-to-cart extraction"
 ```
 
@@ -205,12 +205,12 @@ git commit -m "Plan phase: refactoring steps for add-to-cart extraction"
 ```bash
 git checkout workshop/refactor
 # Bring plan.md forward
-git checkout workshop/plan -- plan.md
+git checkout workshop/plan -- docs/adc/2026-03-31--extract-cart-service/plan.md
 ```
 
 ### 5.1 Launch agent in fresh context
 
-Open a **new** agent session (fresh context window). The agent reads only `plan.md` and the harness specs.
+Open a **new** agent session (fresh context window). The agent reads only the ADC's `plan.md` and the harness specs.
 
 > See [05_implement_with_feedback_loops.md](05_implement_with_feedback_loops.md) for the full agent prompt.
 
